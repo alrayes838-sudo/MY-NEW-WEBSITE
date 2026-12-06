@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Browse vehicle modification parts and order for shop collection.">
+  <title>AL-RAYES</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">AR</span><span id="shopName">AL-RAYES<small>Browse •
+          Order • Collect at shop</small></span></a>
+    <nav><a href="#catalog">Products</a><a href="#how">How to order</a><a href="#contact">Shop details</a><button
+        id="adminOpen" class="outline-btn">Admin</button></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AL-RAYES MODIFICATION</p>
+        <h1>FIND THE MODIFICATION PARTS<br><span>you need.</span></h1>
+        <p>Browse our available vehicle modification parts, send an order and collect it from our shop.</p>
+        <a class="primary-btn" href="#catalog">Browse products</a>
+        <p class="notice">Shop collection only • No delivery • Pay at the shop</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="gear">⚙</div>
+        <div class="hero-label">PARTS<br>YOU CAN<br>COUNT ON</div>
+      </div>
+    </section>
+
+    <section class="catalog section" id="catalog">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">OUR CATALOGUE</p>
+          <h2>modification parts</h2>
+        </div><span id="productCount" class="muted">Loading products…</span>
+      </div>
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="Search by product name…" aria-label="Search products">
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+      <div id="productGrid" class="product-grid">
+        <div class="loading">Loading catalogue…</div>
+      </div>
+    </section>
+
+    <section class="how section" id="how">
+      <p class="eyebrow">SIMPLE AND EASY</p>
+      <h2>How to order</h2>
+      <div class="steps">
+        <article><b>01</b>
+          <h3>Choose your parts</h3>
+          <p>Browse photos, descriptions and prices in our catalogue.</p>
+        </article>
+        <article><b>02</b>
+          <h3>Send your order</h3>
+          <p>Send the selected items and your contact details to our shop.</p>
+        </article>
+        <article><b>03</b>
+          <h3>Collect at the shop</h3>
+          <p>Wait for our confirmation, then visit the shop to collect and pay.</p>
+        </article>
+      </div>
+      <p class="collection-note">This website is for ordering and shop collection only. Delivery and online payment are
+        not available.</p>
+    </section>
+
+    <section class="contact section" id="contact">
+      <div>
+        <p class="eyebrow">COME VISIT US</p>
+        <h2>Shop details</h2>
+        <p id="shopAddress">Add your shop address in the Admin panel.</p>
+        <p id="shopHours">Add your opening hours in the Admin panel.</p>
+      </div>
+      <div class="contact-card">
+        <h3>Need help finding a part?</h3>
+        <p>Contact the shop before visiting to check availability.</p><a id="contactWhatsApp" class="primary-btn"
+          href="#" target="_blank" rel="noopener">WhatsApp the shop</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><span id="footerName">AL-RAYES</span><span>Orders are collected and paid for at the shop.</span>
+  </footer>
+
+  <dialog id="orderDialog">
+    <form method="dialog" class="dialog-card" id="orderForm">
+      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <p class="eyebrow">SHOP COLLECTION</p>
+      <h2>Place an order</h2>
+      <div id="orderSummary" class="order-summary"></div>
+      <label>Your name<input id="customerName" required maxlength="80" placeholder="Name"></label>
+      <label>Phone number<input id="customerPhone" required maxlength="30" placeholder="074 3591001"></label>
+      <label>Note (optional)<textarea id="customerNote" rows="3" maxlength="500"
+          placeholder="Vehicle model, part details, etc."></textarea></label>
+      <p class="muted small">Submitting an order does not guarantee availability. The shop will confirm before you
+        visit. Pay at the shop when collecting.</p>
+      <button class="primary-btn full" type="submit">Send order on WhatsApp</button>
+    </form>
+  </dialog>
+
+  <dialog id="adminDialog">
+    <div class="dialog-card admin-card">
+      <button class="dialog-close" id="adminClose" aria-label="Close">×</button>
+      <div id="adminLoginView">
+        <p class="eyebrow">PRIVATE ACCESS</p>
+        <h2>Shop admin</h2>
+        <label>Email<input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></label>
+        <label>Password<input id="adminPassword" type="password" autocomplete="current-password"
+            placeholder="Password"></label>
+        <button id="loginBtn" class="primary-btn full">Log in</button>
+        <p id="loginMessage" class="form-message"></p>
+      </div>
+      <div id="adminPanelView" hidden>
+        <p class="eyebrow">MANAGE YOUR CATALOGUE</p>
+        <h2>Admin dashboard</h2>
+        <div class="admin-tabs"><button class="tab active" data-tab="productsTab">Products</button><button class="tab"
+            data-tab="settingsTab">Shop details</button></div>
+        <section id="productsTab">
+          <form id="productForm" class="admin-form">
+            <h3 id="productFormTitle">Add a product</h3>
+            <input id="editProductId" type="hidden">
+
+            <label>Product name
+              <input id="pName" required maxlength="100" placeholder="e.g. Brake pad set">
+            </label>
+
+            <label>Category
+              <input id="pCategory" required maxlength="60" placeholder="e.g. Car parts">
+            </label>
+
+            <label>Price (LKR)
+              <input id="pPrice" required type="number" min="0" step="0.01" placeholder="Enter price">
+            </label>
+
+            <label>Description
+              <textarea id="pDescription" rows="3" maxlength="1000"
+                placeholder="Product details / vehicle compatibility"></textarea>
+            </label>
+
+            <label>Product photo URL
+              <input id="pImage" type="url" placeholder="Paste image URL">
+            </label>
+            <p class="muted small">Choose a photo from your phone. When editing, choose a new photo only if you want
+              to replace the current one.</p>
+            <div class="button-row"><button class="primary-btn" type="submit">Save product</button><button
+                class="outline-btn" type="button" id="resetProduct">Clear</button></div>
+            <p id="productMessage" class="form-message"></p>
+          </form>
+          <h3>Your products</h3>
+          <div id="adminProductList" class="admin-product-list"></div>
+        </section>
+        <section id="settingsTab" hidden>
+          <form id="settingsForm" class="admin-form">
+            <label>Shop name<input id="sName" required maxlength="100"></label>
+            <label>WhatsApp number (international format, digits only)<input id="sWhatsApp" required
+                placeholder="94743591001"></label>
+            <label>Shop address<input id="sAddress" maxlength="250"></label>
+            <label>Opening hours<input id="sHours" maxlength="150" placeholder="Mon–Sat, 8:30 AM–6:00 PM"></label>
+            <button class="primary-btn" type="submit">Save shop details</button>
+            <p id="settingsMessage" class="form-message"></p>
+          </form>
+        </section>
+        <button id="logoutBtn" class="outline-btn logout">Log out</button>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
