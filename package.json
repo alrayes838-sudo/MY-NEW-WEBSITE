@@ -1,0 +1,15 @@
+{
+  "name": "al-rayes-car-rental-modification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Al-Rayes car rental and modification parts storefront",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
